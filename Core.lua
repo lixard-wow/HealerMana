@@ -6,6 +6,8 @@ local eventFrame = HM.eventFrame
 local DEFAULTS   = HM.DEFAULTS
 
 local MANA = Enum.PowerType.Mana
+local FOREVER = (WOW_PROJECT_CAMELOT ~= nil and WOW_PROJECT_ID == WOW_PROJECT_CAMELOT) or select(4, GetBuildInfo()) < 20000
+HM.isForever = FOREVER
 
 local FOOD_DRINK_SPELL_IDS = {45618, 43183, 192002, 461063}
 local FOOD_DRINK_NAMES = {"Refreshment", "Drink", "Mana Lily Tea", "Argentleaf Tea", "Tranq Bloom Tea"}
@@ -126,7 +128,14 @@ function HM.forgetResolvedRole(unit)
     if name then resolvedRoleByName[name] = nil end
 end
 
+local function assignedRole(unit)
+    local role = UnitGroupRolesAssigned(unit)
+    if role == "HEALER" or role == "TANK" or role == "DAMAGER" then return role end
+    return nil
+end
+
 local function resolveUnitRole(unit)
+    if FOREVER then return assignedRole(unit) end
     if UnitIsUnit(unit, "player") then
         local specIdx = C_SpecializationInfo.GetSpecialization()
         if not specIdx then return nil end
@@ -148,11 +157,7 @@ local function resolveUnitRole(unit)
         end
     end
 
-    local assignedRole = UnitGroupRolesAssigned(unit)
-    if assignedRole == "HEALER" or assignedRole == "TANK" or assignedRole == "DAMAGER" then
-        return assignedRole
-    end
-    return nil
+    return assignedRole(unit)
 end
 
 local function findUnitByGUID(guid)

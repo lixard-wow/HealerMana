@@ -111,7 +111,7 @@ HM.eventFrame:SetScript("OnEvent", function(self, event, ...)
             HM.refreshDisplay()
         end)
 
-    elseif event == "GROUP_ROSTER_UPDATE" or event == "ROLE_CHANGED_INFORM" then
+    elseif event == "GROUP_ROSTER_UPDATE" or event == "ROLE_CHANGED_INFORM" or event == "PLAYER_ROLES_ASSIGNED" then
         queueRosterRebuild()
 
     elseif event == "PLAYER_SPECIALIZATION_CHANGED" then
@@ -151,6 +151,7 @@ HM.eventFrame:RegisterEvent("ADDON_LOADED")
 HM.eventFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 HM.eventFrame:RegisterEvent("GROUP_ROSTER_UPDATE")
 HM.eventFrame:RegisterEvent("ROLE_CHANGED_INFORM")
+HM.eventFrame:RegisterEvent("PLAYER_ROLES_ASSIGNED")
 HM.eventFrame:RegisterEvent("INSPECT_READY")
 HM.eventFrame:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED")
 HM.eventFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
